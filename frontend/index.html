@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sports Viewership Intelligence System</title>
+    <script src="https:
+    <link href=" https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+        <style>
+            * {
+                box - sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+            body {
+                font - family: 'Inter', sans-serif;
+            background: #f5f5f5;
+            color: #333;
+        }
+
+            .container {
+                max - width: 1100px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+            .header {
+                margin - bottom: 30px;
+        }
+
+            .header h1 {
+                font - size: 22px;
+            font-weight: 700;
+            color: #222;
+        }
+
+            .header p {
+                font - size: 13px;
+            color: #888;
+            margin-top: 4px;
+        }
+
+            .card {
+                background: #fff;
+            border: 1px solid #e5e5e5;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 16px;
+        }
+
+            .card h3 {
+                font - size: 14px;
+            font-weight: 600;
+            color: #444;
+            margin-bottom: 14px;
+        }
+
+            .stats-row {
+                display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+            .stat-card {
+                background: #fff;
+            border: 1px solid #e5e5e5;
+            border-radius: 8px;
+            padding: 16px;
+        }
+
+            .stat-label {
+                font - size: 11px;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+            .stat-number {
+                font - size: 28px;
+            font-weight: 700;
+            color: #222;
+            margin: 4px 0;
+        }
+
+            .stat-sub {
+                font - size: 11px;
+        }
+
+            .stat-sub.up {
+                color: #16a34a;
+        }
+
+            .stat-sub.down {
+                color: #dc2626;
+        }
+
+            .stat-sub.neutral {
+                color: #2563eb;
+        }
+
+            .grid-2 {
+                display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 16px;
+        }
+
+            .grid-half {
+                display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+            @media (max-width: 800px) {
+            .stats - row {
+                grid - template - columns: 1fr;
+            }
+
+            .grid-2 {
+                grid - template - columns: 1fr;
+            }
+
+            .grid-half {
+                grid - template - columns: 1fr;
+            }
+        }
+
+            .chart-box {
+                position: relative;
+            height: 260px;
+        }
+
+            .chart-box-sm {
+                position: relative;
+            height: 200px;
+        }
+
+            .form-label {
+                display: block;
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 4px;
+            font-weight: 500;
+        }
+
+            .form-select {
+                width: 100%;
+            padding: 8px 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 13px;
+            color: #333;
+            background: #fafafa;
+            outline: none;
+        }
+
+            .form-select:focus {
+                border - color: #999;
+        }
+
+            .form-row {
+                display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+            .form-group {
+                margin - bottom: 12px;
+        }
+
+            .slider-val {
+                font - weight: 600;
+            color: #222;
+        }
+
+            input[type=range] {
+                width: 100%;
+            accent-color: #555;
+        }
+
+            .btn {
+                width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 6px;
+            background: #333;
+            color: #fff;
+            font-family: inherit;
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+            margin-top: 6px;
+        }
+
+            .btn:hover {
+                background: #555;
+        }
+
+            .btn-sm {
+                padding: 7px 16px;
+            font-size: 12px;
+            background: #eee;
+            color: #333;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 500;
+        }
+
+            .btn-sm:hover {
+                background: #ddd;
+        }
+
+            .tag {
+                display: inline-block;
+            font-size: 10px;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 99px;
+        }
+
+            .tag-ai {
+                background: #e8f4fd;
+            color: #1e88e5;
+        }
+
+            .result {
+                margin - top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid #eee;
+            display: none;
+        }
+
+            .result.show {
+                display: block;
+        }
+
+            .result-big {
+                font - size: 32px;
+            font-weight: 700;
+            color: #222;
+        }
+
+            .result-row {
+                display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            padding: 4px 0;
+        }
+
+            .result-row .lbl {
+                color: #999;
+        }
+
+            .result-row .val {
+                font - weight: 600;
+            color: #444;
+        }
+
+            .eng-tag {
+                font - size: 11px;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 99px;
+        }
+
+            .eng-tag.High {
+                background: #dcfce7;
+            color: #16a34a;
+        }
+
+            .eng-tag.Medium {
+                background: #fef3c7;
+            color: #d97706;
+        }
+
+            .eng-tag.Low {
+                background: #f1f5f9;
+            color: #64748b;
+        }
+
+            .insight {
+                display: flex;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+            .insight-dot {
+                width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #999;
+            margin-top: 7px;
+            flex-shrink: 0;
+        }
+
+            .insight p {
+                font - size: 13px;
+            color: #555;
+            line-height: 1.5;
+        }
+
+            .footer {
+                margin - top: 40px;
+            padding-top: 16px;
+            border-top: 1px solid #e5e5e5;
+            text-align: center;
+            font-size: 11px;
+            color: #bbb;
+        }
+
+            .loading {
+                display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 50vh;
+        }
+
+            .spinner {
+                width: 30px;
+            height: 30px;
+            border: 3px solid #e5e5e5;
+            border-top-color: #999;
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+        }
+
+            @keyframes spin {
+                to {
+                transform: rotate(360deg);
+            }
+        }
+
+            .error-box {
+                text - align: center;
+            padding: 60px 20px;
+        }
+
+            .error-box h2 {
+                font - size: 18px;
+            color: #dc2626;
+            margin-bottom: 8px;
+        }
+
+            .error-box p {
+                font - size: 13px;
+            color: #999;
+            margin-bottom: 16px;
+        }
+        </style>
+</head >
+
+            <body>
+                <div class="container" id="app">
+                    <div class="loading">
+                        <div class="spinner"></div>
+                    </div>
+                </div>
+
+                <script>
+                    const API = window.location.origin;
+                    let data = null;
+
+                    document.addEventListener('DOMContentLoaded', load);
+
+                    async function load() {
+            try {
+                const res = await fetch(API + '/trend-analysis');
+                    if (!res.ok) throw new Error('Server returned ' + res.status);
+                    data = await res.json();
+                    render();
+            } catch (e) {
+                        document.getElementById('app').innerHTML = `
+                    <div class="error-box">
+                        <h2>Could not connect</h2>
+                        <p>${e.message}</p>
+                        <button class="btn-sm" onclick="location.reload()">Try again</button>
+                    </div>`;
+            }
+        }
+
+                    function render() {
+            const s = data.summary || { };
+                    document.getElementById('app').innerHTML = `
+                    <div class="header">
+                        <div style="display:flex;justify-content:space-between;align-items:center">
+                            <div>
+                                <h1>Sports Viewership Intelligence</h1>
+                                <p>Cricket match viewership analysis &mdash; Streaming vs TV</p>
+                            </div>
+                            <button class="btn-sm" onclick="syncData()">↻ Refresh data</button>
+                        </div>
+                    </div>
+
+                    <div class="stats-row">
+                        <div class="stat-card">
+                            <div class="stat-label">Avg Streaming</div>
+                            <div class="stat-number">${s.avg_streaming?.toFixed(1)}M</div>
+                            <div class="stat-sub up">↑ 12.5% vs last season</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Streaming Share</div>
+                            <div class="stat-number">${s.streaming_share?.toFixed(1)}%</div>
+                            <div class="stat-sub neutral">of total viewership</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Avg TV</div>
+                            <div class="stat-number">${s.avg_tv?.toFixed(1)}M</div>
+                            <div class="stat-sub down">↓ 4.2% year-over-year</div>
+                        </div>
+                    </div>
+
+                    <div class="grid-2">
+                        <div>
+                            <div class="card">
+                                <h3>Viewership over time</h3>
+                                <div class="chart-box"><canvas id="c1"></canvas></div>
+                            </div>
+                            <div class="grid-half">
+                                <div class="card">
+                                    <h3>Streaming vs TV (average)</h3>
+                                    <div class="chart-box-sm"><canvas id="c2"></canvas></div>
+                                </div>
+                                <div class="card">
+                                    <h3>Total viewership spread</h3>
+                                    <div class="chart-box-sm"><canvas id="c3"></canvas></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="card">
+                                <h3>Predict viewership <span class="tag tag-ai">AI</span></h3>
+                                <div class="form-group">
+                                    <label class="form-label">Match importance</label>
+                                    <select class="form-select" id="f1"><option>League</option><option>Playoffs</option><option>Final</option></select>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label">Weekend?</label>
+                                        <select class="form-select" id="f2"><option value="0">No</option><option value="1">Yes</option></select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Prime time?</label>
+                                        <select class="form-select" id="f3"><option value="1">Yes</option><option value="0">No</option></select>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Google Trends: <span class="slider-val" id="v1">65</span></label>
+                                    <input type="range" id="f4" min="0" max="100" value="65" oninput="document.getElementById('v1').textContent=this.value">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Social media buzz: <span class="slider-val" id="v2">55</span></label>
+                                    <input type="range" id="f5" min="0" max="100" value="55" oninput="document.getElementById('v2').textContent=this.value">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Player popularity: <span class="slider-val" id="v3">75</span></label>
+                                    <input type="range" id="f6" min="0" max="100" value="75" oninput="document.getElementById('v3').textContent=this.value">
+                                </div>
+                                <button class="btn" onclick="predict()">Get prediction</button>
+
+                                <div class="result" id="res">
+                                    <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:10px">
+                                        <div>
+                                            <div style="font-size:12px;color:#999">Estimated viewership</div>
+                                            <div class="result-big" id="r1">—</div>
+                                        </div>
+                                        <span class="eng-tag" id="r2">—</span>
+                                    </div>
+                                    <div style="background:#fafafa;padding:12px;border-radius:6px">
+                                        <div class="result-row"><span class="lbl">Streaming</span><span class="val" id="r3">—</span></div>
+                                        <div class="result-row"><span class="lbl">TV</span><span class="val" id="r4">—</span></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="card">
+                                <h3>Key insights</h3>
+                                <div class="insight"><div class="insight-dot"></div><p>Streaming growth driven by mobile-first consumption on platforms like JioHotstar.</p></div>
+                                <div class="insight"><div class="insight-dot"></div><p>Rivalry matches (CSK vs MI) generate ~2.4x higher social media volume.</p></div>
+                                <div class="insight"><div class="insight-dot"></div><p>Weekend prime-time slots are the highest-performing window for viewership.</p></div>
+                                <div class="insight"><div class="insight-dot"></div><p>Playoff and Final matches see 35–50% viewership surge from casual fans.</p></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="footer">Sports Viewership Intelligence System · Built with Python, FastAPI & Chart.js</div>
+            `;
+            drawCharts();
+        }
+
+        function drawCharts() {
+            const ts = data.time_series || [];
+            const labels = ts.map(d => d.date);
+            const streaming = ts.map(d => d.streaming_viewership);
+            const tv = ts.map(d => d.tv_viewership);
+            const total = ts.map(d => d.total_viewership);
+            const s = data.summary || {};
+
+            const base = {
+                responsive: true, maintainAspectRatio: false,
+                plugins: { legend: { labels: { font: { family: 'Inter', size: 11 }, boxWidth: 10 } }, tooltip: { cornerRadius: 4, padding: 8 } },
+                scales: {
+                    x: { ticks: { font: { size: 10 }, maxTicksLimit: 7, color: '#aaa' }, grid: { color: '#f0f0f0' } },
+                    y: { ticks: { font: { size: 10 }, color: '#aaa' }, grid: { color: '#f0f0f0' } }
+                }
+            };
+
+            new Chart(document.getElementById('c1'), {
+                type: 'line',
+                data: {
+                    labels,
+                    datasets: [
+                        { label: 'Streaming', data: streaming, borderColor: '#2563eb', backgroundColor: 'rgba(37,99,235,0.06)', fill: true, tension: 0.3, pointRadius: 0, borderWidth: 2 },
+                        { label: 'TV', data: tv, borderColor: '#9ca3af', backgroundColor: 'rgba(156,163,175,0.06)', fill: true, tension: 0.3, pointRadius: 0, borderWidth: 2 }
+                    ]
+                },
+                options: base
+            });
+
+            new Chart(document.getElementById('c2'), {
+                type: 'bar',
+                data: {
+                    labels: ['Streaming', 'TV'],
+                    datasets: [{ data: [s.avg_streaming, s.avg_tv], backgroundColor: ['#2563eb', '#d1d5db'], borderRadius: 4, barPercentage: 0.45 }]
+                },
+                options: { ...base, plugins: { ...base.plugins, legend: { display: false } } }
+            });
+
+            new Chart(document.getElementById('c3'), {
+                type: 'line',
+                data: {
+                    labels,
+                    datasets: [{ label: 'Total', data: total, borderColor: '#8b5cf6', backgroundColor: 'rgba(139,92,246,0.05)', fill: true, tension: 0.3, pointRadius: 0, borderWidth: 1.5 }]
+                },
+                options: base
+            });
+        }
+
+        async function predict() {
+            const body = {
+                importance: document.getElementById('f1').value,
+                is_weekend: +document.getElementById('f2').value,
+                is_prime_time: +document.getElementById('f3').value,
+                google_trends_score: +document.getElementById('f4').value,
+                social_media_score: +document.getElementById('f5').value,
+                player_popularity_score: +document.getElementById('f6').value
+            };
+            try {
+                const res = await fetch(API + '/predict-viewership', {
+                    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
+                });
+                const d = await res.json();
+                document.getElementById('res').classList.add('show');
+                document.getElementById('r1').textContent = d.predicted_viewership_million + 'M';
+                const e = document.getElementById('r2');
+                e.textContent = d.engagement_level;
+                e.className = 'eng-tag ' + d.engagement_level;
+                document.getElementById('r3').textContent = d.streaming_estimate + 'M';
+                document.getElementById('r4').textContent = d.tv_estimate + 'M';
+            } catch (err) { alert('Prediction failed: ' + err.message); }
+        }
+
+        async function syncData() {
+            await fetch(API + '/seed-data');
+            location.reload();
+        }
+    </script>
+    </body>
+
+</html>
